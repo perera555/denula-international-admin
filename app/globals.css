@@ -1,26 +1,278 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fbf8f3;
+  --foreground: #0b1b3f;
+  --navy: #0b1b3f;
+  --gold: #d4a03a;
+  --gold-deep: #a8741a;
+  --gold-soft: #f6e7c6;
+  --blue: #2457e6;
+  --sky: #e8f0ff;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-navy: var(--navy);
+  --color-gold: var(--gold);
+  --color-gold-deep: var(--gold-deep);
+  --color-gold-soft: var(--gold-soft);
+  --color-blue: var(--blue);
+  --color-sky: var(--sky);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-sora);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
+  background:
+    radial-gradient(900px 500px at 90% -5%, rgba(36, 87, 230, 0.09), transparent 60%),
+    radial-gradient(800px 500px at -5% 20%, rgba(212, 160, 58, 0.12), transparent 60%),
+    var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-sora), var(--font-geist-sans), sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* gold metallic text */
+.text-metal {
+  background: linear-gradient(180deg, #e9b955 0%, var(--gold) 45%, var(--gold-deep) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.text-gradient {
+  background: linear-gradient(90deg, var(--blue), #7b3fe4 50%, var(--gold));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* raised white panel with soft layered shadow */
+/* background-color (not the shorthand) so gradient utilities on the same element still apply */
+.glass {
+  background-color: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(11, 27, 63, 0.07);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 2px 6px rgba(11, 27, 63, 0.04),
+    0 18px 40px -18px rgba(11, 27, 63, 0.18);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* 3D tilt card: the JS sets --rx / --ry / --mx / --my */
+.tilt {
+  transform-style: preserve-3d;
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.2s ease-out, box-shadow 0.3s;
+  will-change: transform;
+}
+.tilt:hover {
+  box-shadow:
+    0 2px 6px rgba(11, 27, 63, 0.05),
+    0 40px 70px -28px rgba(36, 87, 230, 0.35);
+}
+.tilt-glare {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.55), transparent 45%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.tilt:hover .tilt-glare {
+  opacity: 1;
+}
+.pop {
+  transform: translateZ(40px);
+}
+.pop-sm {
+  transform: translateZ(20px);
+}
+
+/* chunky 3D buttons */
+.btn-3d {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 0.9rem;
+  padding: 0.8rem 1.4rem;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(180deg, #3b6cf0, var(--blue) 60%, #1a43b8);
+  box-shadow:
+    0 5px 0 #12307f,
+    0 14px 28px -8px rgba(36, 87, 230, 0.55);
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+.btn-3d:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 7px 0 #12307f,
+    0 20px 34px -8px rgba(36, 87, 230, 0.6);
+}
+.btn-3d:active {
+  transform: translateY(4px);
+  box-shadow:
+    0 1px 0 #12307f,
+    0 6px 14px -6px rgba(36, 87, 230, 0.5);
+}
+.btn-gold {
+  color: #2a1a00;
+  background: linear-gradient(180deg, #f3cd7a, var(--gold) 60%, var(--gold-deep));
+  box-shadow:
+    0 5px 0 #7a5212,
+    0 14px 28px -8px rgba(212, 160, 58, 0.6);
+}
+.btn-gold:hover {
+  box-shadow:
+    0 7px 0 #7a5212,
+    0 20px 34px -8px rgba(212, 160, 58, 0.65);
+}
+.btn-gold:active {
+  box-shadow: 0 1px 0 #7a5212;
+}
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 0.9rem;
+  padding: 0.8rem 1.4rem;
+  font-weight: 600;
+  color: var(--navy);
+  border: 1px solid rgba(11, 27, 63, 0.14);
+  background: #fff;
+  box-shadow: 0 4px 0 rgba(11, 27, 63, 0.08);
+  transition: transform 0.12s, border-color 0.2s, box-shadow 0.12s;
+}
+.btn-ghost:hover {
+  transform: translateY(-1px);
+  border-color: var(--gold);
+  box-shadow: 0 6px 0 rgba(212, 160, 58, 0.35);
+}
+
+/* form fields */
+.field {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(11, 27, 63, 0.14);
+  background: #fff;
+  padding: 0.7rem 0.9rem;
+  color: var(--navy);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.field:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(36, 87, 230, 0.15);
+}
+.field::placeholder {
+  color: rgba(11, 27, 63, 0.35);
+}
+
+/* soft perspective grid floor */
+.grid-floor {
+  position: absolute;
+  inset: auto -50% -10% -50%;
+  height: 55%;
+  background-image:
+    linear-gradient(rgba(36, 87, 230, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(36, 87, 230, 0.12) 1px, transparent 1px);
+  background-size: 60px 60px;
+  transform: perspective(600px) rotateX(70deg);
+  mask-image: linear-gradient(to top, black 10%, transparent 80%);
+  animation: grid-move 6s linear infinite;
+  pointer-events: none;
+}
+@keyframes grid-move {
+  to {
+    background-position: 0 60px;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotateX(10deg) rotateY(-10deg);
+  }
+  50% {
+    transform: translateY(-14px) rotateX(14deg) rotateY(10deg);
+  }
+}
+.floaty {
+  animation: float 7s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+/* rotating 3D cube used on division tiles */
+.cube {
+  width: 54px;
+  height: 54px;
+  position: relative;
+  transform-style: preserve-3d;
+  animation: spin 12s linear infinite;
+}
+.cube > span {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(212, 160, 58, 0.7);
+  background: rgba(255, 247, 230, 0.85);
+  display: grid;
+  place-items: center;
+  font-size: 1.4rem;
+}
+.cube > span:nth-child(1) { transform: translateZ(27px); }
+.cube > span:nth-child(2) { transform: rotateY(180deg) translateZ(27px); }
+.cube > span:nth-child(3) { transform: rotateY(90deg) translateZ(27px); }
+.cube > span:nth-child(4) { transform: rotateY(-90deg) translateZ(27px); }
+.cube > span:nth-child(5) { transform: rotateX(90deg) translateZ(27px); }
+.cube > span:nth-child(6) { transform: rotateX(-90deg) translateZ(27px); }
+@keyframes spin {
+  from { transform: rotateX(-20deg) rotateY(0deg); }
+  to { transform: rotateX(-20deg) rotateY(360deg); }
+}
+
+/* scrolling announcement text */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee {
+  animation: marquee 28s linear infinite;
+}
+
+/* banner slide fade */
+@keyframes slide-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+.slide-in {
+  animation: slide-in 0.6s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floaty,
+  .cube,
+  .grid-floor,
+  .marquee {
+    animation: none;
+  }
+  .tilt {
+    transform: none !important;
+  }
 }
