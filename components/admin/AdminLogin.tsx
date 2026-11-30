@@ -110,7 +110,6 @@ export default function AdminLogin({ onSignedIn }: { onSignedIn: () => void }) {
       </div>
 
       <div className="bg-white p-10 md:p-12">
-        {pinStatus.enabled && (
           <div className="mb-6 grid grid-cols-2 rounded-2xl bg-slate-100 p-1 text-sm font-semibold">
             {(["pin", "password"] as const).map((m) => (
               <button
@@ -125,9 +124,21 @@ export default function AdminLogin({ onSignedIn }: { onSignedIn: () => void }) {
               </button>
             ))}
           </div>
-        )}
 
-        {mode == "pin" ? (
+        {mode == "pin" && !pinStatus.enabled ? (
+          <div className="text-center">
+            <div className="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-sky text-3xl">🔢</div>
+            <h2 className="mt-4 text-2xl font-semibold text-navy">PIN sign-in</h2>
+            <p className="mt-2 text-sm text-slate-600">PIN isn&apos;t set up on this device yet. To turn it on (administrators only):</p>
+            <ol className="mx-auto mt-4 max-w-xs space-y-2 text-left text-sm text-slate-700">
+              <li><b>1.</b> Sign in once with your email and password</li>
+              <li><b>2.</b> Open <b>My profile → Quick PIN sign-in</b></li>
+              <li><b>3.</b> Enter your 4–6 digit PIN and press <b>Turn on</b></li>
+            </ol>
+            <p className="mt-3 text-xs text-slate-500">After that, this device signs in with just your PIN.</p>
+            <button onClick={() => setMode("password")} className="btn-3d mt-6">Sign in with email & password</button>
+          </div>
+        ) : mode == "pin" ? (
           <div className="text-center">
             <h2 className="text-3xl font-semibold text-navy">Welcome back{pinStatus.firstName ? `, ${pinStatus.firstName}` : ""}</h2>
             <p className="mt-1 text-sm text-slate-500">Enter your {pinStatus.pinLength}-digit PIN</p>
