@@ -73,6 +73,83 @@ h3,
   -webkit-backdrop-filter: blur(14px);
 }
 
+/* clean dashboard surface */
+.card {
+  background-color: #fff;
+  border: 1px solid rgba(11, 27, 63, 0.07);
+  border-radius: 1.25rem;
+  box-shadow:
+    0 1px 2px rgba(11, 27, 63, 0.04),
+    0 12px 32px -20px rgba(11, 27, 63, 0.22);
+}
+.card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s;
+}
+.card-hover:hover {
+  transform: translateY(-3px);
+  border-color: rgba(36, 87, 230, 0.18);
+  box-shadow:
+    0 2px 4px rgba(11, 27, 63, 0.05),
+    0 22px 40px -22px rgba(36, 87, 230, 0.45);
+}
+
+/* small uppercase section label */
+.eyebrow {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+
+/* rounded status / tag pill */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 999px;
+  padding: 0.15rem 0.6rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.pill::before {
+  content: "";
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.8;
+}
+
+/* navy hero band with soft glow + dotted texture */
+.hero-navy {
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  background:
+    radial-gradient(600px 260px at 100% 0%, rgba(212, 160, 58, 0.35), transparent 60%),
+    radial-gradient(500px 300px at 0% 100%, rgba(36, 87, 230, 0.55), transparent 60%),
+    linear-gradient(135deg, #0b1b3f, #13285c);
+}
+.hero-navy::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+  background-size: 18px 18px;
+  mask-image: linear-gradient(to left, black, transparent 70%);
+  pointer-events: none;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+.rise {
+  animation: rise 0.5s ease-out both;
+}
+
 /* 3D tilt card: the JS sets --rx / --ry / --mx / --my */
 .tilt {
   transform-style: preserve-3d;
@@ -269,8 +346,12 @@ h3,
   .floaty,
   .cube,
   .grid-floor,
-  .marquee {
+  .marquee,
+  .rise {
     animation: none;
+  }
+  .card-hover:hover {
+    transform: none;
   }
   .tilt {
     transform: none !important;

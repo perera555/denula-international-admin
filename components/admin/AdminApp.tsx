@@ -10,19 +10,29 @@ import Dashboard from "./Dashboard";
 import AdsManager from "./AdsManager";
 import Appointments from "./Appointments";
 import Enquiries from "./Enquiries";
+import Reviews from "./Reviews";
+import Gallery from "./Gallery";
 import Profile from "./Profile";
 import Team from "./Team";
+import Backup from "./Backup";
+import Guides from "./Guides";
+import { Icon, type IconName } from "./icons";
 
 const WEBSITE_URL = process.env.NEXT_PUBLIC_WEBSITE_URL ?? "https://denula-international-web.vercel.app";
 
 const TABS = [
-  { key: "dashboard", icon: "📊", label: "Dashboard" },
-  { key: "appointments", icon: "📅", label: "Appointments" },
-  { key: "enquiries", icon: "📨", label: "Enquiries" },
-  { key: "team", icon: "👥", label: "Team & directors" },
-  { key: "ads", icon: "📣", label: "Ads & banners" },
-  { key: "profile", icon: "👤", label: "My profile" },
-] as const;
+  { key: "dashboard", icon: "dashboard", label: "Dashboard", group: "Overview" },
+  { key: "appointments", icon: "calendar", label: "Appointments", group: "Work" },
+  { key: "enquiries", icon: "inbox", label: "Enquiries", group: "Work" },
+  { key: "team", icon: "users", label: "Team & directors", group: "Website" },
+  { key: "gallery", icon: "camera", label: "Gallery", group: "Website" },
+  { key: "reviews", icon: "star", label: "Reviews", group: "Website" },
+  { key: "ads", icon: "megaphone", label: "Ads & banners", group: "Website" },
+  { key: "backup", icon: "database", label: "Backup & restore", group: "System" },
+  { key: "profile", icon: "user", label: "My profile", group: "Account" },
+  { key: "guides", icon: "book", label: "Guides", group: "Account" },
+] as const satisfies readonly { key: string; icon: IconName; label: string; group: string }[];
+const GROUPS = [...new Set(TABS.map((t) => t.group))];
 type Tab = (typeof TABS)[number]["key"];
 
 export default function AdminApp() {
@@ -71,43 +81,82 @@ export default function AdminApp() {
   }
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[16rem_1fr]">
-      <aside className="h-fit lg:sticky lg:top-28">
-        <div className="relative overflow-hidden rounded-3xl bg-navy p-6 text-white shadow-[0_40px_70px_-35px_rgba(11,27,63,0.9)]">
-          <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-gold/30 blur-2xl" />
-          <div className="relative flex items-center gap-3">
-            <Avatar me={me} size={52} />
-            <div className="min-w-0">
-              <p className="truncate font-semibold">{me.firstName} {me.lastName}</p>
-              <span className="mt-1 inline-block rounded-full bg-gold px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-navy">{me.role}</span>
+    <div className="grid gap-6 lg:grid-cols-[17rem_1fr]">
+      <aside className="h-fit lg:sticky lg:top-6">
+        <div className="hero-navy rounded-[1.75rem] p-4 shadow-[0_40px_70px_-35px_rgba(11,27,63,0.9)]">
+          {/* brand */}
+          <div className="relative z-10 flex items-center gap-3 px-2 pb-5 pt-2">
+            <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-gold to-gold-deep font-display text-lg font-bold text-navy shadow-[0_6px_16px_-6px_rgba(212,160,58,0.9)]">
+              D
+            </span>
+            <div className="leading-tight">
+              <p className="font-display text-base font-semibold">Denula</p>
+              <p className="text-[11px] uppercase tracking-[0.2em] text-white/50">Admin portal</p>
             </div>
           </div>
+
+          {/* signed-in user */}
+          <Link
+            href="/?tab=profile"
+            className="relative z-10 flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.06] p-3 transition hover:bg-white/10"
+          >
+            <Avatar me={me} size={42} />
+            <div className="min-w-0">
+              <p className="truncate text-sm font-semibold">{me.firstName} {me.lastName}</p>
+              <p className="truncate text-xs text-white/55">{me.email}</p>
+            </div>
+          </Link>
+
+          {/* navigation */}
+          <nav className="relative z-10 mt-4 space-y-4">
+            {GROUPS.map((group) => (
+              <div key={group}>
+                <p className="px-3 pb-1.5 text-[10px] font-bold uppercase tracking-[0.25em] text-white/35">{group}</p>
+                {TABS.filter((t) => t.group == group).map((item) => {
+                  const active = tab == item.key;
+                  return (
+                    <Link
+                      key={item.key}
+                      href={`/?tab=${item.key}`}
+                      aria-current={active ? "page" : undefined}
+                      className={`group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition ${
+                        active ? "bg-white text-navy shadow-[0_8px_20px_-10px_rgba(0,0,0,0.6)]" : "text-white/70 hover:bg-white/[0.07] hover:text-white"
+                      }`}
+                    >
+                      {active && <span className="absolute -left-4 top-1/2 h-6 w-1 -translate-y-1/2 rounded-r-full bg-gold" />}
+                      <span className={`grid h-8 w-8 place-items-center rounded-lg transition ${active ? "bg-sky text-blue" : "bg-white/[0.06] text-white/70 group-hover:text-white"}`}>
+                        <Icon name={item.icon} className="h-[18px] w-[18px]" />
+                      </span>
+                      {item.label}
+                    </Link>
+                  );
+                })}
+              </div>
+            ))}
+          </nav>
+
+          <div className="relative z-10 mt-5 space-y-1 border-t border-white/10 pt-4">
+            <a href={WEBSITE_URL} target="_blank" rel="noreferrer" className="flex items-center gap-3 rounded-xl px-3 py-2 text-sm text-white/60 transition hover:bg-white/[0.07] hover:text-white">
+              <Icon name="external" className="h-[18px] w-[18px]" /> View website
+            </a>
+            <button onClick={signOut} className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-sm text-red-300 transition hover:bg-red-500/15 hover:text-red-200">
+              <Icon name="logout" className="h-[18px] w-[18px]" /> Sign out
+            </button>
+          </div>
         </div>
-        <nav className="glass mt-4 rounded-3xl p-2">
-          {TABS.map((item) => (
-            <Link
-              key={item.key}
-              href={`/?tab=${item.key}`}
-              className={`flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium transition ${
-                tab == item.key ? "bg-blue text-white shadow-[0_5px_0_#12307f]" : "text-slate-700 hover:bg-slate-100"
-              }`}
-            >
-              <span>{item.icon}</span> {item.label}
-            </Link>
-          ))}
-          <button onClick={signOut} className="mt-1 flex w-full items-center gap-3 rounded-2xl px-4 py-3 text-left text-sm text-red-600 hover:bg-red-50">
-            <span>⎋</span> Sign out
-          </button>
-        </nav>
       </aside>
 
-      <section className="min-w-0">
+      <section key={tab} className="rise min-w-0">
         {tab == "dashboard" && <Dashboard me={me} />}
         {tab == "appointments" && <Appointments />}
         {tab == "enquiries" && <Enquiries />}
         {tab == "team" && <Team />}
+        {tab == "gallery" && <Gallery />}
+        {tab == "reviews" && <Reviews />}
         {tab == "ads" && <AdsManager />}
+        {tab == "backup" && <Backup me={me} />}
         {tab == "profile" && <Profile me={me} onChanged={loadMe} />}
+        {tab == "guides" && <Guides me={me} />}
       </section>
     </div>
   );

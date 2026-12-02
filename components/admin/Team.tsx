@@ -40,7 +40,17 @@ export default function Team() {
       });
   }, []);
 
-  useEffect(load, [load]);
+  // Keep the list fresh: load now, every 20 s, and whenever the tab regains focus
+  useEffect(() => {
+    load();
+    const timer = setInterval(load, 20_000);
+    const onVisible = () => document.visibilityState == "visible" && load();
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", onVisible);
+    };
+  }, [load]);
 
   async function uploadPhoto(file: File | undefined) {
     if (!file || !editing) return;
@@ -77,15 +87,37 @@ export default function Team() {
     }
   }
 
+  // The backend archives (soft-deletes) people, so update the list straight away
+  const setStatus = (id: string, status: string) => setMembers((list) => list?.map((m) => (m.id == id ? { ...m, status } : m)) ?? list);
+
   async function remove(member: Member) {
     if (!confirm(`Remove ${member.name} from the website?`)) return;
+    setStatus(member.id, "ARCHIVED");
+    if (editing?.id == member.id) setEditing(null);
     try {
       await api(`/api/team/${member.id}`, { method: "DELETE" });
-      load();
+      setNotice({ kind: "ok", text: `${member.name} removed. The website updates within a minute or two.` });
     } catch (err) {
       setNotice({ kind: "error", text: err instanceof Error ? err.message : "Could not remove." });
+    } finally {
+      load();
     }
   }
+
+  async function restore(member: Member) {
+    setStatus(member.id, "PUBLISHED");
+    try {
+      await api(`/api/team/${member.id}`, { method: "PUT", json: { status: "PUBLISHED" } });
+      setNotice({ kind: "ok", text: `${member.name} is back on the website.` });
+    } catch (err) {
+      setNotice({ kind: "error", text: err instanceof Error ? err.message : "Could not restore." });
+    } finally {
+      load();
+    }
+  }
+
+  const active = members?.filter((m) => m.status != "ARCHIVED") ?? [];
+  const removed = members?.filter((m) => m.status == "ARCHIVED") ?? [];
 
   const set = (patch: Partial<Member>) => editing && setEditing({ ...editing, ...patch });
 
@@ -185,7 +217,7 @@ export default function Team() {
         <div className="glass h-64 animate-pulse rounded-3xl" />
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {members.map((m) => (
+          {active.map((m) => (
             <div key={m.id} className="glass flex items-center gap-4 rounded-3xl p-4">
               <div className="h-16 w-16 shrink-0 overflow-hidden rounded-full bg-gradient-to-br from-sky to-gold-soft">
                 {m.photo ? (
@@ -206,8 +238,29 @@ export default function Team() {
               </div>
             </div>
           ))}
-          {members.length == 0 && <p className="glass rounded-3xl p-8 text-center text-slate-500 sm:col-span-2 xl:col-span-3">No one added yet. Add your directors first.</p>}
+          {active.length == 0 && (
+            <p className="glass rounded-3xl p-8 text-center text-slate-500 sm:col-span-2 xl:col-span-3">
+              {removed.length ? "Everyone has been removed. Restore someone below or add a new person." : "No one added yet. Add your directors first."}
+            </p>
+          )}
         </div>
+      )}
+
+      {removed.length > 0 && (
+        <details className="glass rounded-3xl p-5">
+          <summary className="cursor-pointer text-sm font-semibold text-slate-600">Removed from the website ({removed.length})</summary>
+          <ul className="mt-4 divide-y divide-slate-100">
+            {removed.map((m) => (
+              <li key={m.id} className="flex items-center justify-between gap-3 py-2.5">
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-semibold text-slate-500 line-through">{m.name}</p>
+                  <p className="truncate text-xs text-slate-400">{m.position}</p>
+                </div>
+                <button onClick={() => restore(m)} className="rounded-lg px-3 py-1 text-xs font-semibold text-blue hover:bg-sky">Restore</button>
+              </li>
+            ))}
+          </ul>
+        </details>
       )}
     </div>
   );

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { api } from "./api";
+import { Icon } from "./icons";
 
 type PinStatus = { enabled: boolean; pinLength?: number };
 
@@ -50,29 +51,36 @@ export default function PinSetup({ role }: { role: string }) {
   }
 
   return (
-    <div className="glass rounded-3xl p-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 className="text-lg font-semibold text-navy">🔢 Quick PIN sign-in</h2>
-          <p className="text-sm text-slate-500">Sign in on this device with a 4–6 digit PIN instead of your password.</p>
+    <div className="card p-6">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="flex items-start gap-4">
+          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gold-soft text-gold-deep">
+            <Icon name="grid" />
+          </span>
+          <div>
+            <h2 className="text-lg font-semibold text-navy">Quick PIN sign-in</h2>
+            <p className="text-sm text-slate-500">Sign in on this device with a 4–6 digit PIN instead of your password.</p>
+          </div>
         </div>
         {status && (
-          <span className={`rounded-full px-3 py-1 text-xs font-bold ${status.enabled ? "bg-emerald-100 text-emerald-800" : "bg-slate-100 text-slate-600"}`}>
-            {status.enabled ? `On (${status.pinLength} digits)` : "Off"}
+          <span className={`pill ${status.enabled ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-500"}`}>
+            {status.enabled ? `On · ${status.pinLength} digits` : "Off"}
           </span>
         )}
       </div>
 
       {role != "ADMIN" ? (
-        <p className="mt-4 rounded-2xl bg-slate-100 p-4 text-sm text-slate-600">PIN sign-in is available to administrators only.</p>
+        <p className="mt-5 flex items-center gap-2 rounded-xl bg-slate-50 p-4 text-sm text-slate-600">
+          <Icon name="lock" className="h-4 w-4 shrink-0" /> PIN sign-in is available to administrators only.
+        </p>
       ) : (
-        <form onSubmit={save} className="mt-5 grid gap-4 md:grid-cols-[1fr_1fr_auto] md:items-end">
+        <form onSubmit={save} className="mt-6 grid gap-4 border-t border-slate-100 pt-5 md:grid-cols-[1fr_1fr_auto] md:items-end">
           <label>
-            <span className="mb-1.5 block text-sm text-slate-700">{status?.enabled ? "New PIN" : "PIN"}</span>
+            <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-500">{status?.enabled ? "New PIN" : "PIN"}</span>
             <input name="pin" type="password" inputMode="numeric" pattern="\d{4,6}" required minLength={4} maxLength={6} autoComplete="off" className="field tracking-[0.5em]" />
           </label>
           <label>
-            <span className="mb-1.5 block text-sm text-slate-700">Confirm PIN</span>
+            <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-500">Confirm PIN</span>
             <input name="confirm" type="password" inputMode="numeric" pattern="\d{4,6}" required minLength={4} maxLength={6} autoComplete="off" className="field tracking-[0.5em]" />
           </label>
           <div className="flex gap-2">

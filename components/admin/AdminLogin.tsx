@@ -84,9 +84,8 @@ export default function AdminLogin({ onSignedIn }: { onSignedIn: () => void }) {
         <div className="absolute bottom-0 right-0 h-56 w-56 rounded-full bg-gold/30 blur-3xl" />
         <div className="relative">
           <div className="flex items-center gap-3">
-            <span className="grid h-11 w-11 rotate-45 place-items-center rounded-xl bg-gradient-to-br from-gold to-gold-deep">
-              <span className="-rotate-45 font-display text-lg font-bold">D</span>
-            </span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/denula-logo.png" alt="Denula International logo" width={48} height={48} className="h-12 w-12 rounded-xl bg-white p-1" />
             <p className="font-display text-lg font-semibold">Denula International</p>
           </div>
           <p className="mt-10 text-xs font-bold uppercase tracking-[0.3em] text-gold">Admin portal</p>
