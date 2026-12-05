@@ -183,7 +183,7 @@ export default function AdminLogin({ onSignedIn }: { onSignedIn: () => void }) {
             <PasswordField />
             <div className="space-y-2 text-sm text-slate-600">
               <label className="flex items-center gap-2">
-                <input type="checkbox" name="remember" defaultChecked className="h-4 w-4 accent-[var(--blue)]" /> Remember me (stay signed in for 30 days)
+                <input type="checkbox" name="remember" className="h-4 w-4 accent-[var(--blue)]" /> Remember me (stay signed in for 30 days)
               </label>
               <label className="flex items-center gap-2">
                 <input type="checkbox" checked={rememberEmail} onChange={(e) => setRememberEmail(e.target.checked)} className="h-4 w-4 accent-[var(--blue)]" />

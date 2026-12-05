@@ -3,9 +3,11 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "predev": "node scripts/free-port.mjs 3201",
+    "dev": "next dev -p 3201",
     "build": "next build",
-    "start": "next start"
+    "prestart": "node scripts/free-port.mjs 3201",
+    "start": "next start -p 3201"
   },
   "dependencies": {
     "next": "16.4.6",

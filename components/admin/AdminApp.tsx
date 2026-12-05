@@ -47,7 +47,21 @@ export default function AdminApp() {
       .catch(() => setMe(null));
   }, []);
 
-  useEffect(loadMe, [loadMe]);
+  // The website's "Admin Portal" button opens /?signin: always ask for the
+  // username and password then, even if an earlier session is still open.
+  const askToSignIn = params.has("signin");
+  useEffect(() => {
+    if (!askToSignIn) {
+      loadMe();
+      return;
+    }
+    fetch("/api/auth/logout", { method: "POST" })
+      .catch(() => {})
+      .finally(() => {
+        router.replace("/");
+        setMe(null);
+      });
+  }, [askToSignIn, loadMe, router]);
 
   async function signOut() {
     await fetch("/api/auth/logout", { method: "POST" }).catch(() => {});
@@ -86,9 +100,14 @@ export default function AdminApp() {
         <div className="hero-navy rounded-[1.75rem] p-4 shadow-[0_40px_70px_-35px_rgba(11,27,63,0.9)]">
           {/* brand */}
           <div className="relative z-10 flex items-center gap-3 px-2 pb-5 pt-2">
-            <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-gold to-gold-deep font-display text-lg font-bold text-navy shadow-[0_6px_16px_-6px_rgba(212,160,58,0.9)]">
-              D
-            </span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/denula-logo.png"
+              alt="Denula International logo"
+              width={44}
+              height={44}
+              className="h-11 w-11 rounded-xl bg-white p-0.5 shadow-[0_6px_16px_-6px_rgba(212,160,58,0.9)] ring-2 ring-gold/60"
+            />
             <div className="leading-tight">
               <p className="font-display text-base font-semibold">Denula</p>
               <p className="text-[11px] uppercase tracking-[0.2em] text-white/50">Admin portal</p>
