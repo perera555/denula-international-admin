@@ -16,6 +16,7 @@ import Profile from "./Profile";
 import Team from "./Team";
 import Backup from "./Backup";
 import Guides from "./Guides";
+import Legal from "./Legal";
 import { Icon, type IconName } from "./icons";
 
 const WEBSITE_URL = process.env.NEXT_PUBLIC_WEBSITE_URL ?? "https://denula-international-web.vercel.app";
@@ -28,12 +29,16 @@ const TABS = [
   { key: "gallery", icon: "camera", label: "Gallery", group: "Website" },
   { key: "reviews", icon: "star", label: "Reviews", group: "Website" },
   { key: "ads", icon: "megaphone", label: "Ads & banners", group: "Website" },
+  { key: "legal", icon: "shield", label: "Legal & compliance", group: "Website" },
   { key: "backup", icon: "database", label: "Backup & restore", group: "System" },
   { key: "profile", icon: "user", label: "My profile", group: "Account" },
   { key: "guides", icon: "book", label: "Guides", group: "Account" },
 ] as const satisfies readonly { key: string; icon: IconName; label: string; group: string }[];
 const GROUPS = [...new Set(TABS.map((t) => t.group))];
 type Tab = (typeof TABS)[number]["key"];
+
+// Legal & compliance needs the "legal:edit" privilege (admins always have it).
+const canUseTab = (me: Me, key: Tab) => key != "legal" || me.role == "ADMIN" || (me.privileges ?? []).includes("legal:edit");
 
 export default function AdminApp() {
   const router = useRouter();
@@ -131,7 +136,7 @@ export default function AdminApp() {
             {GROUPS.map((group) => (
               <div key={group}>
                 <p className="px-3 pb-1.5 text-[10px] font-bold uppercase tracking-[0.25em] text-white/35">{group}</p>
-                {TABS.filter((t) => t.group == group).map((item) => {
+                {TABS.filter((t) => t.group == group && canUseTab(me, t.key)).map((item) => {
                   const active = tab == item.key;
                   return (
                     <Link
@@ -173,6 +178,7 @@ export default function AdminApp() {
         {tab == "gallery" && <Gallery />}
         {tab == "reviews" && <Reviews />}
         {tab == "ads" && <AdsManager />}
+        {tab == "legal" && canUseTab(me, tab) && <Legal me={me} />}
         {tab == "backup" && <Backup me={me} />}
         {tab == "profile" && <Profile me={me} onChanged={loadMe} />}
         {tab == "guides" && <Guides me={me} />}

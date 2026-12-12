@@ -1,4 +1,4 @@
-export type Me = { id?: string; firstName: string; lastName: string; email: string; role: string; photoUrl: string | null };
+export type Me = { id?: string; firstName: string; lastName: string; email: string; role: string; photoUrl: string | null; privileges?: string[] };
 
 export const isStaff = (role?: string) => role == "ADMIN" || role == "STAFF" || role == "FINANCE";
 
