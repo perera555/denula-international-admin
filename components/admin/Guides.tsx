@@ -43,15 +43,27 @@ const USER_GUIDE: Section[] = [
     tips: ["You only see the divisions you are assigned to. Ask an administrator if one is missing."],
   },
   {
+    id: "members",
+    icon: "card",
+    title: "Member cards",
+    tab: "members",
+    steps: [
+      "Every Rs. 100 spent earns 1 point. Payments confirmed in the system add their points automatically.",
+      "For a sale without a payment in the system, find the member and use Add a purchase. Each bill number counts once.",
+      "At 7,500, 10,000 and 20,000 points the member can have a free gift. Press Give gift when you hand it over.",
+    ],
+  },
+  {
     id: "appointments",
     icon: "calendar",
     title: "Appointments",
     tab: "appointments",
     steps: [
       "Appointments are shown with their date and time in Sri Lanka time.",
-      "Press Confirm on a new request, and Mark done after the meeting.",
-      "Cancel asks for a reason, which is sent to the customer.",
-      "Changes are copied to the office Google Calendar automatically. If that fails, press Retry calendar.",
+      "Press Approve or Reject on a pending request, and Mark done after the meeting. Edit changes the time, place or details.",
+      "Reject and Cancel ask for a reason, which is sent to the customer.",
+      "Changes are copied to the office Google Calendar automatically. If that fails, press Retry calendar, or Retry all at the top.",
+      "Filter by status, date or name. Export CSV downloads the filtered list for Excel.",
     ],
   },
   {

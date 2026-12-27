@@ -10,6 +10,7 @@ import Dashboard from "./Dashboard";
 import AdsManager from "./AdsManager";
 import Appointments from "./Appointments";
 import Enquiries from "./Enquiries";
+import Members from "./Members";
 import Reviews from "./Reviews";
 import Gallery from "./Gallery";
 import Profile from "./Profile";
@@ -25,6 +26,7 @@ const TABS = [
   { key: "dashboard", icon: "dashboard", label: "Dashboard", group: "Overview" },
   { key: "appointments", icon: "calendar", label: "Appointments", group: "Work" },
   { key: "enquiries", icon: "inbox", label: "Enquiries", group: "Work" },
+  { key: "members", icon: "card", label: "Member cards", group: "Work" },
   { key: "team", icon: "users", label: "Team & directors", group: "Website" },
   { key: "gallery", icon: "camera", label: "Gallery", group: "Website" },
   { key: "reviews", icon: "star", label: "Reviews", group: "Website" },
@@ -174,6 +176,7 @@ export default function AdminApp() {
         {tab == "dashboard" && <Dashboard me={me} />}
         {tab == "appointments" && <Appointments />}
         {tab == "enquiries" && <Enquiries />}
+        {tab == "members" && <Members />}
         {tab == "team" && <Team />}
         {tab == "gallery" && <Gallery />}
         {tab == "reviews" && <Reviews />}
