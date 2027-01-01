@@ -79,6 +79,14 @@ export default function Members() {
     if (ok) form.reset();
   }
 
+  async function submitManual(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const ok = await act("points", { points: Number(data.get("points")), reason: "ADJUSTMENT", note: String(data.get("note")) });
+    if (ok) form.reset();
+  }
+
   async function submitRedeem(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
@@ -177,7 +185,14 @@ export default function Members() {
                 <label className={`block ${small}`}>What was bought<input name="note" required minLength={2} maxLength={200} placeholder="Air ticket, tour, tea …" className="field mt-1" /></label>
                 <button disabled={busy} className="btn-3d !px-4 !py-2 text-sm disabled:opacity-50">Add points</button>
               </form>
-              <form onSubmit={submitRedeem} className="glass h-fit space-y-3 rounded-3xl p-6">
+              <form onSubmit={submitManual} className="glass h-fit space-y-3 rounded-3xl p-6">
+                <h3 className="font-semibold text-navy">Add points manually</h3>
+                <p className="text-xs text-slate-600">Give points directly, without a bill. They count towards the card level and gift cards. Your name is kept in the records.</p>
+                <label className={`block ${small}`}>Points to add<input name="points" type="number" min="1" max="1000000" step="1" required className="field mt-1" /></label>
+                <label className={`block ${small}`}>Reason (the customer may see this)<input name="note" required minLength={2} maxLength={300} placeholder="Welcome bonus, correction …" className="field mt-1" /></label>
+                <button disabled={busy} className="btn-3d !px-4 !py-2 text-sm disabled:opacity-50">Add points</button>
+              </form>
+              <form onSubmit={submitRedeem}className="glass h-fit space-y-3 rounded-3xl p-6">
                 <h3 className="font-semibold text-navy">Use points</h3>
                 <p className="text-xs text-slate-600">For a discount or reward. Free gifts above don&apos;t use up points.</p>
                 <label className={`block ${small}`}>Points<input name="points" type="number" min="1" max={open.pointsBalance} step="1" required className="field mt-1" /></label>
